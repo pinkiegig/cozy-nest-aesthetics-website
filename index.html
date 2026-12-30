@@ -1,0 +1,2836 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cozy Nest Aesthetics — Calm Digital Home Guides</title>
+    <meta name="description" content="Warm, practical digital guides for home resets, gentle cleaning, and peaceful kitchens—hosted by Auntie Rose, a fictional AI host created for Cozy Nest Aesthetics." />
+    <meta property="og:title" content="Cozy Nest Aesthetics — Calm Digital Home Guides" />
+    <meta property="og:description" content="Explore three digital guides—Home Reset, Cleaning, and Kitchen—with an interactive bundle builder, Look Inside previews, and a free 15-minute checklist." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+    <style>
+      /* =====================================================================
+         Cozy Nest Aesthetics — Self-Contained Stylesheet
+         Palette: Cream, Beige, Terracotta, Sage Green, Warm Wood
+         ===================================================================== */
+      :root {
+        --cream: #faf6f0;
+        --paper: #fffdf9;
+        --beige: #f1e9dd;
+        --sand: #e5dac9;
+        --hairline: #d8cab7;
+        --hairline-soft: rgba(74, 53, 40, 0.11);
+
+        --wood-dark: #3f2d22;
+        --wood-body: #4e3b2f;
+        --wood-muted: #6f5a4c;
+        --wood-soft: #8a705f;
+
+        --terracotta: #a65539;
+        --terracotta-hover: #8f462d;
+        --terracotta-tint: #f5ebe5;
+
+        --sage: #4a5f4d;
+        --sage-mid: #5f7562;
+        --sage-tint: #e8eee8;
+
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+
+        --shadow-soft: 0 12px 32px -12px rgba(63, 45, 34, 0.14);
+        --shadow-book: 0 18px 34px -12px rgba(63, 45, 34, 0.24), 0 4px 10px -4px rgba(63, 45, 34, 0.12);
+
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+        --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --container: 1180px;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--cream);
+        color: var(--wood-body);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button, input, a {
+        font-family: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--terracotta);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin-inline: auto;
+        padding-inline: 24px;
+      }
+
+      section {
+        scroll-margin-top: 84px;
+      }
+
+      h1, h2, h3, h4 {
+        margin: 0;
+        font-family: var(--font-display);
+        color: var(--wood-dark);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 12px 24px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background-color: var(--terracotta);
+        color: #fffdf9;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--terracotta-hover);
+      }
+
+      .btn-primary[aria-disabled="true"],
+      .btn-primary:disabled {
+        background-color: var(--sand);
+        color: var(--wood-muted);
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-secondary {
+        background-color: transparent;
+        color: var(--wood-dark);
+        border-color: var(--hairline);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--beige);
+        border-color: var(--wood-soft);
+      }
+
+      .btn-sage {
+        background-color: var(--sage);
+        color: #fffdf9;
+      }
+
+      .btn-sage:hover {
+        background-color: #3d4f40;
+      }
+
+      .btn-sm {
+        min-height: 40px;
+        padding: 9px 18px;
+        font-size: 14px;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--wood-dark);
+        border-bottom: 1px solid var(--hairline);
+        padding-bottom: 2px;
+        transition: color 160ms var(--ease), border-color 160ms var(--ease);
+        white-space: nowrap;
+      }
+
+      .text-link:hover {
+        color: var(--terracotta);
+        border-color: var(--terracotta);
+      }
+
+      /* Kicker & Section Headings */
+      .kicker {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--wood-muted);
+        letter-spacing: 0.01em;
+        margin-bottom: 14px;
+        display: block;
+      }
+
+      .kicker .sep {
+        margin-inline: 8px;
+        color: var(--wood-soft);
+      }
+
+      .section-header {
+        max-width: 640px;
+        margin-bottom: 44px;
+      }
+
+      .section-header h2 {
+        font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+        margin-bottom: 14px;
+      }
+
+      .section-header p {
+        color: var(--wood-muted);
+        font-size: 16.5px;
+      }
+
+      .section-pad {
+        padding-block: 88px;
+      }
+
+      .section-beige {
+        background-color: var(--beige);
+        border-top: 1px solid var(--hairline-soft);
+        border-bottom: 1px solid var(--hairline-soft);
+      }
+
+      /* Media Fallback */
+      .img-frame {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #efe6d9 0%, #e1d4c1 100%);
+      }
+
+      .img-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 420ms var(--ease);
+      }
+
+      .img-fallback {
+        display: none;
+        position: absolute;
+        inset: 0;
+        padding: 24px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--wood-muted);
+        font-family: var(--font-display);
+        font-size: 18px;
+        gap: 8px;
+      }
+
+      .img-frame.is-broken img {
+        display: none;
+      }
+
+      .img-frame.is-broken .img-fallback {
+        display: flex;
+      }
+
+      /* =====================================================================
+         1. Sticky Top Bar (Strict 3-zone contract)
+         ===================================================================== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background-color: rgba(250, 246, 240, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--hairline-soft);
+      }
+
+      .header-inner {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--wood-dark);
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .primary-nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .primary-nav a {
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--wood-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-block: 4px;
+        border-bottom: 1px solid transparent;
+        transition: color 160ms var(--ease), border-color 160ms var(--ease);
+      }
+
+      .primary-nav a:hover {
+        color: var(--wood-dark);
+        border-color: var(--hairline);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--hairline);
+        background: transparent;
+        color: var(--wood-dark);
+        cursor: pointer;
+      }
+
+      .mobile-drawer {
+        display: none;
+        background-color: var(--cream);
+        border-bottom: 1px solid var(--hairline);
+        padding: 12px 24px 20px;
+      }
+
+      .mobile-drawer.is-open {
+        display: block;
+      }
+
+      .mobile-drawer a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--wood-dark);
+        border-bottom: 1px solid var(--hairline-soft);
+      }
+
+      .mobile-drawer a:last-child {
+        border-bottom: none;
+      }
+
+      /* =====================================================================
+         2. Hero Section with Auntie Rose
+         ===================================================================== */
+      .hero {
+        padding-block: 56px 76px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 56px;
+        align-items: stretch;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 8px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.4rem, 4.3vw, 3.85rem);
+        margin-bottom: 22px;
+        max-width: 13ch;
+      }
+
+      .hero-lead {
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--wood-muted);
+        max-width: 46ch;
+        margin-bottom: 30px;
+      }
+
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+
+      .ai-disclosure-note {
+        padding-top: 20px;
+        border-top: 1px solid var(--hairline-soft);
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--wood-muted);
+        max-width: 50ch;
+      }
+
+      .ai-disclosure-note strong {
+        color: var(--wood-dark);
+        font-weight: 600;
+      }
+
+      .hero-media {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .hero-photo {
+        flex: 1;
+        min-height: 360px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        aspect-ratio: 4 / 3;
+      }
+
+      .hero-photo img {
+        object-position: center 22%;
+      }
+
+      .hero-caption {
+        font-size: 13px;
+        color: var(--wood-muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* Calm summary strip below hero */
+      .intro-strip {
+        margin-top: 52px;
+        padding-top: 28px;
+        border-top: 1px solid var(--hairline-soft);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+
+      .intro-stat-value {
+        font-family: var(--font-display);
+        font-size: 26px;
+        color: var(--wood-dark);
+        line-height: 1.15;
+        margin-bottom: 4px;
+      }
+
+      .intro-stat-label {
+        font-size: 13.5px;
+        color: var(--wood-muted);
+      }
+
+      /* =====================================================================
+         3. The Three Books Section
+         ===================================================================== */
+      .books-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+
+      .book-card {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--paper);
+        border: 1px solid var(--hairline-soft);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+      }
+
+      .book-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-soft);
+        border-color: var(--hairline);
+      }
+
+      /* Tactile hardcover book mockup */
+      .book-stage {
+        background-color: var(--beige);
+        border-radius: var(--radius-sm);
+        padding: 26px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+      }
+
+      .book-mockup {
+        position: relative;
+        width: 100%;
+        max-width: 210px;
+        aspect-ratio: 3 / 4;
+        border-radius: 3px 8px 8px 3px;
+        overflow: hidden;
+        box-shadow: var(--shadow-book);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 16px 14px 14px 18px;
+        background-color: #ebe0d1;
+      }
+
+      /* Subtle spine crease */
+      .book-mockup::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 14px;
+        background: linear-gradient(90deg, rgba(63, 45, 34, 0.24) 0%, rgba(255, 255, 255, 0.16) 45%, rgba(63, 45, 34, 0.08) 70%, transparent 100%);
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .book-mockup.theme-home {
+        background-color: #dfd0be;
+      }
+
+      .book-mockup.theme-cleaning {
+        background-color: #dae2d8;
+      }
+
+      .book-mockup.theme-kitchen {
+        background-color: #e6d3c5;
+      }
+
+      .book-cover-header {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding-bottom: 10px;
+      }
+
+      .book-cover-brand {
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--wood-muted);
+        margin-bottom: 5px;
+      }
+
+      .book-cover-title {
+        font-family: var(--font-display);
+        font-size: 16.5px;
+        line-height: 1.15;
+        font-weight: 600;
+        color: var(--wood-dark);
+      }
+
+      .book-cover-photo {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        min-height: 0;
+        border-radius: 2px;
+        overflow: hidden;
+        border: 1px solid rgba(63, 45, 34, 0.08);
+      }
+
+      .book-cover-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .book-cover-photo.crop-cleaning img {
+        object-position: center 72%;
+        transform: scale(1.18);
+      }
+
+      .book-cover-footer {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding-top: 8px;
+        font-size: 9.5px;
+        color: var(--wood-muted);
+      }
+
+      .book-meta {
+        font-size: 13px;
+        color: var(--wood-muted);
+        margin-bottom: 8px;
+      }
+
+      .book-meta .sep {
+        margin-inline: 6px;
+        color: var(--wood-soft);
+      }
+
+      .book-card h3 {
+        font-size: 22px;
+        line-height: 1.22;
+        margin-bottom: 10px;
+      }
+
+      .book-desc {
+        font-size: 15px;
+        color: var(--wood-muted);
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      .book-highlights {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 22px;
+        border-top: 1px solid var(--hairline-soft);
+        padding-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 13.5px;
+        color: var(--wood-body);
+      }
+
+      .book-highlights li {
+        padding-left: 16px;
+        position: relative;
+      }
+
+      .book-highlights li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 9px;
+        width: 6px;
+        height: 1px;
+        background-color: var(--wood-soft);
+      }
+
+      .book-card-footer {
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid var(--hairline-soft);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .book-price {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--wood-dark);
+      }
+
+      .book-toggle-btn {
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 1px solid var(--hairline);
+        background-color: var(--cream);
+        color: var(--wood-dark);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+      }
+
+      .book-toggle-btn:hover {
+        border-color: var(--wood-dark);
+      }
+
+      .book-toggle-btn.is-selected {
+        background-color: var(--sage-tint);
+        border-color: var(--sage);
+        color: var(--sage);
+      }
+
+      /* =====================================================================
+         4. Interactive Bundle Builder
+         ===================================================================== */
+      .bundle-layout {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .bundle-picker {
+        background-color: var(--paper);
+        border: 1px solid var(--hairline-soft);
+        border-radius: var(--radius-md);
+        padding: 28px;
+      }
+
+      .bundle-preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--hairline-soft);
+      }
+
+      .bundle-tier-note {
+        font-size: 13.5px;
+        color: var(--wood-muted);
+      }
+
+      .preset-group {
+        display: inline-flex;
+        background-color: var(--beige);
+        border-radius: var(--radius-sm);
+        padding: 4px;
+        gap: 4px;
+      }
+
+      .preset-btn {
+        min-height: 36px;
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--wood-muted);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms var(--ease), color 150ms var(--ease);
+      }
+
+      .preset-btn:hover {
+        color: var(--wood-dark);
+      }
+
+      .preset-btn.is-active {
+        background-color: var(--paper);
+        color: var(--wood-dark);
+        box-shadow: 0 1px 4px rgba(63, 45, 34, 0.1);
+      }
+
+      .bundle-option-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .bundle-option {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 14px;
+        border-radius: var(--radius-sm);
+        border-bottom: 1px solid var(--hairline-soft);
+        cursor: pointer;
+        transition: background-color 150ms var(--ease);
+      }
+
+      .bundle-option:last-child {
+        border-bottom: none;
+      }
+
+      .bundle-option:hover {
+        background-color: var(--cream);
+      }
+
+      .bundle-option.is-checked {
+        background-color: var(--terracotta-tint);
+      }
+
+      .bundle-checkbox {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        border-radius: 5px;
+        border: 1.5px solid var(--wood-soft);
+        background-color: var(--paper);
+        cursor: pointer;
+        position: relative;
+        transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+      }
+
+      .bundle-checkbox:checked {
+        background-color: var(--terracotta);
+        border-color: var(--terracotta);
+      }
+
+      .bundle-checkbox:checked::after {
+        content: "";
+        position: absolute;
+        left: 6.5px;
+        top: 2.5px;
+        width: 6px;
+        height: 11px;
+        border: solid #fffdf9;
+        border-width: 0 2.2px 2.2px 0;
+        transform: rotate(45deg);
+      }
+
+      .bundle-thumb {
+        width: 54px;
+        height: 70px;
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
+
+      .bundle-option-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .bundle-option-title {
+        font-family: var(--font-display);
+        font-size: 18px;
+        color: var(--wood-dark);
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+
+      .bundle-option-meta {
+        font-size: 13px;
+        color: var(--wood-muted);
+      }
+
+      .bundle-option-price {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--wood-dark);
+        white-space: nowrap;
+      }
+
+      /* Bundle Summary Panel */
+      .bundle-summary {
+        background-color: var(--paper);
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-md);
+        padding: 28px;
+        position: sticky;
+        top: 90px;
+      }
+
+      .bundle-summary h3 {
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+
+      .summary-count {
+        font-size: 14px;
+        color: var(--wood-muted);
+        margin-bottom: 18px;
+      }
+
+      .summary-lines {
+        border-top: 1px solid var(--hairline-soft);
+        border-bottom: 1px solid var(--hairline-soft);
+        padding-block: 16px;
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14.5px;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--wood-body);
+      }
+
+      .summary-row.regular {
+        color: var(--wood-muted);
+      }
+
+      .summary-row.regular .strike {
+        text-decoration: line-through;
+      }
+
+      .summary-row.savings {
+        color: var(--sage);
+        font-weight: 600;
+      }
+
+      .summary-total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 14px;
+      }
+
+      .summary-total-label {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--wood-dark);
+      }
+
+      .summary-total-price {
+        font-family: var(--font-display);
+        font-size: 36px;
+        font-weight: 500;
+        color: var(--wood-dark);
+        line-height: 1;
+      }
+
+      .summary-nudge {
+        background-color: var(--sage-tint);
+        color: var(--sage);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        font-size: 13.5px;
+        line-height: 1.45;
+        margin-bottom: 18px;
+      }
+
+      .summary-nudge.is-muted {
+        background-color: var(--beige);
+        color: var(--wood-muted);
+      }
+
+      .gumroad-btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .checkout-disclaimer {
+        margin-top: 12px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--wood-muted);
+        text-align: center;
+      }
+
+      .pricing-table-strip {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--hairline-soft);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        font-size: 13.5px;
+      }
+
+      .pricing-tier-item strong {
+        display: block;
+        color: var(--wood-dark);
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+
+      .pricing-tier-item span {
+        color: var(--wood-muted);
+      }
+
+      /* =====================================================================
+         5. Free Offer — 15-Minute Cozy Reset Checklist
+         ===================================================================== */
+      .checklist-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 52px;
+        align-items: center;
+      }
+
+      .checklist-visual {
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        aspect-ratio: 4 / 3;
+      }
+
+      .checklist-panel h2 {
+        font-size: clamp(1.9rem, 3vw, 2.5rem);
+        margin-bottom: 12px;
+      }
+
+      .checklist-panel .lead {
+        color: var(--wood-muted);
+        margin-bottom: 24px;
+      }
+
+      .mini-checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 26px;
+        border-top: 1px solid var(--hairline-soft);
+      }
+
+      .mini-checklist li {
+        border-bottom: 1px solid var(--hairline-soft);
+      }
+
+      .mini-check-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 4px;
+        background: transparent;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+        color: var(--wood-dark);
+        font-size: 15px;
+      }
+
+      .mini-check-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .mini-check-box {
+        width: 19px;
+        height: 19px;
+        min-width: 19px;
+        border-radius: 4px;
+        border: 1.5px solid var(--wood-soft);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+      }
+
+      .mini-check-btn.is-done .mini-check-box {
+        background-color: var(--sage);
+        border-color: var(--sage);
+        color: #fffdf9;
+      }
+
+      .mini-check-btn.is-done .mini-check-text {
+        text-decoration: line-through;
+        color: var(--wood-muted);
+      }
+
+      .mini-check-time {
+        font-size: 13px;
+        color: var(--wood-muted);
+        white-space: nowrap;
+      }
+
+      .signup-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .signup-input {
+        flex: 1;
+        min-width: 0;
+        min-height: 46px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--hairline);
+        background-color: var(--paper);
+        color: var(--wood-dark);
+        font-size: 15px;
+      }
+
+      .signup-input::placeholder {
+        color: var(--wood-soft);
+      }
+
+      .signup-note {
+        font-size: 12.5px;
+        color: var(--wood-muted);
+        line-height: 1.5;
+      }
+
+      .signup-feedback {
+        display: none;
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+
+      .signup-feedback.is-error {
+        display: block;
+        background-color: var(--terracotta-tint);
+        color: #7d341c;
+        border: 1px solid rgba(166, 85, 57, 0.25);
+      }
+
+      .signup-feedback.is-info {
+        display: block;
+        background-color: var(--sage-tint);
+        color: var(--sage);
+        border: 1px solid rgba(74, 95, 77, 0.22);
+      }
+
+      /* =====================================================================
+         6. Look Inside Section
+         ===================================================================== */
+      .look-tabs-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      .look-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        background-color: var(--beige);
+        border-radius: var(--radius-sm);
+      }
+
+      .look-tab {
+        min-height: 40px;
+        padding: 8px 18px;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--wood-muted);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease), color 160ms var(--ease);
+      }
+
+      .look-tab:hover {
+        color: var(--wood-dark);
+      }
+
+      .look-tab.is-active {
+        background-color: var(--paper);
+        color: var(--wood-dark);
+        box-shadow: 0 2px 6px rgba(63, 45, 34, 0.08);
+      }
+
+      .look-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 32px;
+        align-items: stretch;
+      }
+
+      .look-photo-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .look-photo {
+        flex: 1;
+        min-height: 280px;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-soft);
+        aspect-ratio: 16 / 11;
+      }
+
+      .look-photo-caption {
+        font-size: 13px;
+        color: var(--wood-muted);
+      }
+
+      /* Open spread sample page preview */
+      .sample-spread {
+        background-color: #fffcf7;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-md);
+        padding: 36px;
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .sample-top-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 12.5px;
+        color: var(--wood-muted);
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--hairline-soft);
+        margin-bottom: 24px;
+      }
+
+      .sample-spread h3 {
+        font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+        margin-bottom: 16px;
+      }
+
+      .sample-excerpt {
+        font-size: 16px;
+        line-height: 1.72;
+        color: var(--wood-body);
+        margin-bottom: 22px;
+        max-width: 58ch;
+      }
+
+      .sample-list-box {
+        background-color: var(--cream);
+        border: 1px solid var(--hairline-soft);
+        border-radius: var(--radius-sm);
+        padding: 18px 20px;
+        margin-bottom: 26px;
+      }
+
+      .sample-list-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--wood-dark);
+        margin-bottom: 10px;
+      }
+
+      .sample-list-box ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--wood-body);
+        font-size: 14.5px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .sample-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 16px;
+        border-top: 1px solid var(--hairline-soft);
+      }
+
+      .page-indicator {
+        font-size: 13px;
+        color: var(--wood-muted);
+      }
+
+      .page-nav-btns {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* =====================================================================
+         7. Placeholder Reader Notes (Clearly Generic)
+         ===================================================================== */
+      .notes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        border-top: 1px solid var(--hairline-soft);
+        padding-top: 32px;
+      }
+
+      .note-slot-label {
+        font-size: 12.5px;
+        color: var(--wood-soft);
+        margin-bottom: 12px;
+      }
+
+      .note-quote {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--wood-dark);
+        margin-bottom: 16px;
+      }
+
+      .note-attr {
+        font-size: 13px;
+        color: var(--wood-muted);
+      }
+
+      /* =====================================================================
+         8. FAQ Accordion
+         ===================================================================== */
+      .faq-wrap {
+        display: grid;
+        grid-template-columns: 0.78fr 1.22fr;
+        gap: 56px;
+        align-items: start;
+      }
+
+      .faq-list {
+        border-top: 1px solid var(--hairline);
+      }
+
+      .faq-item {
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .faq-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 0;
+        background: transparent;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+        font-family: var(--font-display);
+        font-size: 19px;
+        font-weight: 500;
+        color: var(--wood-dark);
+        line-height: 1.3;
+      }
+
+      .faq-trigger:hover {
+        color: var(--terracotta);
+      }
+
+      .faq-icon {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        position: relative;
+        color: var(--wood-muted);
+        transition: transform 200ms var(--ease);
+      }
+
+      .faq-icon::before,
+      .faq-icon::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        background-color: currentColor;
+        transform: translate(-50%, -50%);
+        transition: opacity 180ms var(--ease);
+      }
+
+      .faq-icon::before {
+        width: 14px;
+        height: 1.5px;
+      }
+
+      .faq-icon::after {
+        width: 1.5px;
+        height: 14px;
+      }
+
+      .faq-item.is-open .faq-icon::after {
+        opacity: 0;
+      }
+
+      .faq-answer {
+        display: none;
+        padding: 0 36px 22px 0;
+        color: var(--wood-muted);
+        font-size: 15.5px;
+        line-height: 1.65;
+      }
+
+      .faq-item.is-open .faq-answer {
+        display: block;
+      }
+
+      /* =====================================================================
+         9. Final Call To Action
+         ===================================================================== */
+      .final-cta-card {
+        background-color: var(--wood-dark);
+        color: #f7f1e8;
+        border-radius: var(--radius-lg);
+        padding: 64px 48px;
+        text-align: center;
+      }
+
+      .final-cta-card h2 {
+        color: #fffdf9;
+        font-size: clamp(2rem, 3.6vw, 3rem);
+        max-width: 18ch;
+        margin: 0 auto 16px;
+      }
+
+      .final-cta-card p {
+        color: #dfd3c5;
+        max-width: 52ch;
+        margin: 0 auto 30px;
+        font-size: 16.5px;
+      }
+
+      .final-cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .final-cta-card .btn-secondary {
+        color: #fffdf9;
+        border-color: rgba(255, 253, 249, 0.34);
+      }
+
+      .final-cta-card .btn-secondary:hover {
+        background-color: rgba(255, 253, 249, 0.1);
+        border-color: rgba(255, 253, 249, 0.6);
+      }
+
+      .final-cta-fine {
+        font-size: 13px;
+        color: #cbbba8;
+        margin: 0 auto;
+      }
+
+      /* =====================================================================
+         10. Footer
+         ===================================================================== */
+      .site-footer {
+        background-color: var(--beige);
+        border-top: 1px solid var(--hairline-soft);
+        padding-block: 56px 40px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 36px;
+      }
+
+      .footer-brand {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--wood-dark);
+        margin-bottom: 12px;
+        display: block;
+      }
+
+      .footer-disclosure {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--wood-muted);
+        max-width: 44ch;
+      }
+
+      .footer-col h4 {
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--wood-dark);
+        margin-bottom: 14px;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .footer-links a,
+      .footer-links button {
+        font-size: 14px;
+        color: var(--wood-muted);
+        background: none;
+        border: none;
+        padding: 0;
+        text-align: left;
+        cursor: pointer;
+        transition: color 150ms var(--ease);
+      }
+
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: var(--wood-dark);
+      }
+
+      .footer-bottom {
+        padding-top: 24px;
+        border-top: 1px solid var(--hairline-soft);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--wood-muted);
+      }
+
+      /* Lightweight Placeholder Info Modal */
+      .modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background-color: rgba(63, 45, 34, 0.45);
+        padding: 24px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-backdrop.is-open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 460px;
+        background-color: var(--paper);
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-md);
+        padding: 28px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .modal-card h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+
+      .modal-card p {
+        font-size: 15px;
+        color: var(--wood-muted);
+        margin-bottom: 22px;
+      }
+
+      /* =====================================================================
+         Responsive Breakpoints
+         ===================================================================== */
+      @media (max-width: 1024px) {
+        .hero-grid,
+        .bundle-layout,
+        .checklist-grid,
+        .look-grid,
+        .faq-wrap {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+
+        .bundle-summary {
+          position: static;
+        }
+
+        .books-grid,
+        .notes-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .intro-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .primary-nav {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+        }
+
+        .header-actions .btn {
+          min-height: 40px;
+          padding: 8px 14px;
+          font-size: 13.5px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding-inline: 18px;
+        }
+
+        .section-pad {
+          padding-block: 60px;
+        }
+
+        .hero {
+          padding-block: 36px 52px;
+        }
+
+        .books-grid,
+        .notes-grid,
+        .intro-strip,
+        .pricing-table-strip,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .signup-form {
+          flex-direction: column;
+        }
+
+        .sample-spread {
+          padding: 24px;
+        }
+
+        .final-cta-card {
+          padding: 44px 24px;
+        }
+
+        .bundle-picker,
+        .bundle-summary {
+          padding: 20px;
+        }
+
+        .bundle-option {
+          gap: 12px;
+          padding: 14px 8px;
+        }
+
+        .brand-wordmark {
+          font-size: 18px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky Top Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">Cozy Nest Aesthetics</a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#books">Books</a>
+          <a href="#bundle">Bundle</a>
+          <a href="#look-inside">Look Inside</a>
+          <a href="#checklist">Checklist</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#bundle" class="btn btn-primary btn-sm" id="header-bundle-cta">Build Bundle</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <a href="#books">The Three Books</a>
+        <a href="#bundle">Interactive Bundle Builder</a>
+        <a href="#look-inside">Look Inside Previews</a>
+        <a href="#checklist">Free 15-Minute Checklist</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- 1. Hero Section with Auntie Rose -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="kicker">
+                Hosted by Auntie Rose <span class="sep" aria-hidden="true">·</span> Fictional AI Host
+              </span>
+              <h1>Calm, lived-in routines for a warmer home.</h1>
+              <p class="hero-lead">
+                Three gentle digital guidebooks for resetting cluttered rooms, simplifying everyday cleaning, and keeping an inviting kitchen—written at a humane, unhurried pace.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#bundle" class="btn btn-primary">Explore the 3-Book Bundle — $19</a>
+                <a href="#checklist" class="text-link">Get the free checklist</a>
+              </div>
+
+              <p class="ai-disclosure-note">
+                <strong>AI host disclosure:</strong> Auntie Rose is a fictional AI host created for Cozy Nest Aesthetics. Her portrait and persona are a digital brand character, not a real person.
+              </p>
+            </div>
+
+            <div class="hero-media">
+              <div class="img-frame hero-photo">
+                <img
+                  src="src/assets/images/auntie_rose_hero_1798627327352.jpg"
+                  alt="Portrait of Auntie Rose, the fictional AI host for Cozy Nest Aesthetics, holding a ceramic mug of tea in a sunlit wood-shelved kitchen"
+                  referrerpolicy="no-referrer"
+                  onerror="this.parentElement.classList.add('is-broken')"
+                />
+                <div class="img-fallback">
+                  <span>Auntie Rose</span>
+                  <small style="font-family:var(--font-body);font-size:13px;">Fictional AI Host · Cozy Nest Aesthetics</small>
+                </div>
+              </div>
+              <div class="hero-caption">
+                <span>Auntie Rose, fictional AI host</span>
+                <span>472 total pages across three digital editions</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-strip" aria-label="Library overview">
+            <div>
+              <div class="intro-stat-value tabular">3 Books</div>
+              <div class="intro-stat-label">Home reset, cleaning, and kitchen</div>
+            </div>
+            <div>
+              <div class="intro-stat-value tabular">472 Pages</div>
+              <div class="intro-stat-label">Calm checklists and practical rhythms</div>
+            </div>
+            <div>
+              <div class="intro-stat-value tabular">$19 Bundle</div>
+              <div class="intro-stat-label">Save $10.97 off the $29.97 regular total</div>
+            </div>
+            <div>
+              <div class="intro-stat-value tabular">Digital PDF</div>
+              <div class="intro-stat-label">Read on tablet, laptop, or print at home</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Three Books Section -->
+      <section id="books" class="section-pad section-beige">
+        <div class="container">
+          <div class="section-header">
+            <span class="kicker">The Collection <span class="sep" aria-hidden="true">·</span> Digital Editions</span>
+            <h2>Three thoughtful guides for everyday rooms.</h2>
+            <p>
+              Pick one volume to start small, pair any two for $14.99, or bring home all three together in the $19 bundle.
+            </p>
+          </div>
+
+          <div class="books-grid">
+            <!-- Book 1 -->
+            <article class="book-card">
+              <div class="book-stage">
+                <div class="book-mockup theme-home">
+                  <div class="book-cover-header">
+                    <div class="book-cover-brand">Cozy Nest Aesthetics</div>
+                    <div class="book-cover-title">The Cozy Nest Home Reset</div>
+                  </div>
+                  <div class="img-frame book-cover-photo">
+                    <img
+                      src="src/assets/images/book_home_reset_1798627327113.jpg"
+                      alt="Sunlit living room corner with warm oak side table, terracotta vase, linen throw, and open journal"
+                      referrerpolicy="no-referrer"
+                      onerror="this.parentElement.classList.add('is-broken')"
+                    />
+                    <div class="img-fallback">Home Reset</div>
+                  </div>
+                  <div class="book-cover-footer">172 Pages · Digital Edition</div>
+                </div>
+              </div>
+
+              <div class="book-meta">
+                <span>Volume 01</span><span class="sep" aria-hidden="true">·</span><span class="tabular">172 pages</span>
+              </div>
+              <h3>The Cozy Nest Home Reset</h3>
+              <p class="book-desc">
+                A gentle room-by-room guide for clearing visual noise, setting up landing zones that stay tidy, and resetting a tired house in short, forgiving blocks of time.
+              </p>
+              <ul class="book-highlights">
+                <li>15-minute evening living room wind-down</li>
+                <li>Slow decluttering prompts without guilt</li>
+                <li>Seasonal warmth shifts for lighting and linens</li>
+              </ul>
+
+              <div class="book-card-footer">
+                <span class="book-price tabular">$9.99</span>
+                <button type="button" class="book-toggle-btn is-selected" data-toggle-book="home">
+                  In Your Bundle
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 2 -->
+            <article class="book-card">
+              <div class="book-stage">
+                <div class="book-mockup theme-cleaning">
+                  <div class="book-cover-header">
+                    <div class="book-cover-brand">Cozy Nest Aesthetics</div>
+                    <div class="book-cover-title">The Cozy Nest Cleaning Book</div>
+                  </div>
+                  <div class="img-frame book-cover-photo crop-cleaning">
+                    <img
+                      src="src/assets/images/book_cleaning_guide_1798627328276.jpg"
+                      alt="Natural cleaning essentials including a wood brush, folded sage green waffle cloth, soap dish, and eucalyptus"
+                      referrerpolicy="no-referrer"
+                      onerror="this.parentElement.classList.add('is-broken')"
+                    />
+                    <div class="img-fallback">Cleaning Book</div>
+                  </div>
+                  <div class="book-cover-footer">150 Pages · Digital Edition</div>
+                </div>
+              </div>
+
+              <div class="book-meta">
+                <span>Volume 02</span><span class="sep" aria-hidden="true">·</span><span class="tabular">150 pages</span>
+              </div>
+              <h3>The Cozy Nest Cleaning Book</h3>
+              <p class="book-desc">
+                A calm approach to everyday upkeep built around simple supplies, easy-to-follow weekly rhythms, and practical care routines for wood, linen, stone, and glass.
+              </p>
+              <ul class="book-highlights">
+                <li>Light weekly cadence you can actually keep</li>
+                <li>Simple pantry-staple surface care mixes</li>
+                <li>Monthly refresh sheets for quiet maintenance</li>
+              </ul>
+
+              <div class="book-card-footer">
+                <span class="book-price tabular">$9.99</span>
+                <button type="button" class="book-toggle-btn is-selected" data-toggle-book="cleaning">
+                  In Your Bundle
+                </button>
+              </div>
+            </article>
+
+            <!-- Book 3 -->
+            <article class="book-card">
+              <div class="book-stage">
+                <div class="book-mockup theme-kitchen">
+                  <div class="book-cover-header">
+                    <div class="book-cover-brand">Cozy Nest Aesthetics</div>
+                    <div class="book-cover-title">The Cozy Nest Kitchen Book</div>
+                  </div>
+                  <div class="img-frame book-cover-photo">
+                    <img
+                      src="src/assets/images/book_kitchen_guide_1798627328492.jpg"
+                      alt="Warm honey oak kitchen counter with speckled ceramic teapot, terracotta bowls, walnut cutting board, and glass jars"
+                      referrerpolicy="no-referrer"
+                      onerror="this.parentElement.classList.add('is-broken')"
+                    />
+                    <div class="img-fallback">Kitchen Book</div>
+                  </div>
+                  <div class="book-cover-footer">150 Pages · Digital Edition</div>
+                </div>
+              </div>
+
+              <div class="book-meta">
+                <span>Volume 03</span><span class="sep" aria-hidden="true">·</span><span class="tabular">150 pages</span>
+              </div>
+              <h3>The Cozy Nest Kitchen Book</h3>
+              <p class="book-desc">
+                Practical ideas for turning a busy kitchen into a steady, comforting hub—from clear countertops and calm pantry grouping to easy Sunday prep rituals.
+              </p>
+              <ul class="book-highlights">
+                <li>Countertop zones that invite effortless cooking</li>
+                <li>Staple pantry maps for calmer weeknights</li>
+                <li>Closing-the-kitchen evening reset ritual</li>
+              </ul>
+
+              <div class="book-card-footer">
+                <span class="book-price tabular">$9.99</span>
+                <button type="button" class="book-toggle-btn is-selected" data-toggle-book="kitchen">
+                  In Your Bundle
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Bundle Builder -->
+      <section id="bundle" class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <span class="kicker">Bundle Builder <span class="sep" aria-hidden="true">·</span> Simple Transparent Pricing</span>
+            <h2>Build your own Cozy Nest set.</h2>
+            <p>
+              Tick or untick any combination below. Your total updates right away using our flat bundle pricing—no coupon codes needed.
+            </p>
+          </div>
+
+          <div class="bundle-layout">
+            <div class="bundle-picker">
+              <div class="bundle-preset-row">
+                <span class="bundle-tier-note">Quick select a bundle:</span>
+                <div class="preset-group" role="group" aria-label="Quick bundle presets">
+                  <button type="button" class="preset-btn" data-preset="1">1 Book</button>
+                  <button type="button" class="preset-btn" data-preset="2">Any 2</button>
+                  <button type="button" class="preset-btn is-active" data-preset="3">All 3 ($19)</button>
+                </div>
+              </div>
+
+              <div class="bundle-option-list">
+                <label class="bundle-option is-checked" for="check-home">
+                  <input type="checkbox" class="bundle-checkbox" id="check-home" data-book="home" checked />
+                  <div class="img-frame bundle-thumb">
+                    <img
+                      src="src/assets/images/book_home_reset_1798627327113.jpg"
+                      alt=""
+                      aria-hidden="true"
+                      referrerpolicy="no-referrer"
+                      onerror="this.parentElement.classList.add('is-broken')"
+                    />
+                  </div>
+                  <div class="bundle-option-info">
+                    <div class="bundle-option-title">The Cozy Nest Home Reset</div>
+                    <div class="bundle-option-meta tabular">172 pages · Digital PDF guide</div>
+                  </div>
+                  <span class="bundle-option-price tabular">$9.99</span>
+                </label>
+
+                <label class="bundle-option is-checked" for="check-cleaning">
+                  <input type="checkbox" class="bundle-checkbox" id="check-cleaning" data-book="cleaning" checked />
+                  <div class="img-frame bundle-thumb">
+                    <img
+                      src="src/assets/images/book_cleaning_guide_1798627328276.jpg"
+                      alt=""
+                      aria-hidden="true"
+                      referrerpolicy="no-referrer"
+                      onerror="this.parentElement.classList.add('is-broken')"
+                    />
+                  </div>
+                  <div class="bundle-option-info">
+                    <div class="bundle-option-title">The Cozy Nest Cleaning Book</div>
+                    <div class="bundle-option-meta tabular">150 pages · Digital PDF guide</div>
+                  </div>
+                  <span class="bundle-option-price tabular">$9.99</span>
+                </label>
+
+                <label class="bundle-option is-checked" for="check-kitchen">
+                  <input type="checkbox" class="bundle-checkbox" id="check-kitchen" data-book="kitchen" checked />
+                  <div class="img-frame bundle-thumb">
+                    <img
+                      src="src/assets/images/book_kitchen_guide_1798627328492.jpg"
+                      alt=""
+                      aria-hidden="true"
+                      referrerpolicy="no-referrer"
+                      onerror="this.parentElement.classList.add('is-broken')"
+                    />
+                  </div>
+                  <div class="bundle-option-info">
+                    <div class="bundle-option-title">The Cozy Nest Kitchen Book</div>
+                    <div class="bundle-option-meta tabular">150 pages · Digital PDF guide</div>
+                  </div>
+                  <span class="bundle-option-price tabular">$9.99</span>
+                </label>
+              </div>
+
+              <div class="pricing-table-strip">
+                <div class="pricing-tier-item">
+                  <strong class="tabular">1 Book — $9.99</strong>
+                  <span>Individual digital guide</span>
+                </div>
+                <div class="pricing-tier-item">
+                  <strong class="tabular">Any 2 Books — $14.99</strong>
+                  <span>Regular $19.98 · Save $4.99</span>
+                </div>
+                <div class="pricing-tier-item">
+                  <strong class="tabular">All 3 Bundle — $19.00</strong>
+                  <span>Regular $29.97 · Save $10.97</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="bundle-summary" aria-live="polite">
+              <h3>Your Selection</h3>
+              <p class="summary-count" id="summary-count">3 books selected · 472 pages</p>
+
+              <div class="summary-lines">
+                <div class="summary-row regular">
+                  <span>Regular price</span>
+                  <span class="tabular strike" id="summary-regular">$29.97</span>
+                </div>
+                <div class="summary-row savings" id="summary-savings-row">
+                  <span id="summary-savings-label">Complete bundle savings (37% off)</span>
+                  <span class="tabular" id="summary-savings">-$10.97</span>
+                </div>
+              </div>
+
+              <div class="summary-total-row">
+                <span class="summary-total-label">Bundle total</span>
+                <span class="summary-total-price tabular" id="summary-total">$19.00</span>
+              </div>
+
+              <div class="summary-nudge" id="summary-nudge">
+                Best value unlocked — you save $10.97 compared to buying each volume individually.
+              </div>
+
+              <a
+                href="https://gumroad.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary gumroad-btn"
+                id="gumroad-cta"
+              >
+                Buy on Gumroad — link coming soon
+              </a>
+
+              <p class="checkout-disclaimer">
+                Placeholder link only. Gumroad checkout is not live yet—clicking opens gumroad.com, no payment is processed, and no order is created.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Free 15-Minute Cozy Reset Checklist -->
+      <section id="checklist" class="section-pad section-beige">
+        <div class="container">
+          <div class="checklist-grid">
+            <div class="img-frame checklist-visual">
+              <img
+                src="src/assets/images/cozy_nest_sanctuary_1798627328670.jpg"
+                alt="Sunlit living room reading nook with cream linen sofa, muted terracotta pillow, sage green throw, and warm oak coffee table"
+                referrerpolicy="no-referrer"
+                onerror="this.parentElement.classList.add('is-broken')"
+              />
+              <div class="img-fallback">
+                <span>15-Minute Cozy Reset</span>
+                <small style="font-family:var(--font-body);font-size:13px;">Calm, sunlit home sanctuary</small>
+              </div>
+            </div>
+
+            <div class="checklist-panel">
+              <span class="kicker">Free Printable Guide <span class="sep" aria-hidden="true">·</span> Front-End Preview</span>
+              <h2>Free 15-Minute Cozy Reset Checklist</h2>
+              <p class="lead">
+                Want to start before picking a book? Try the four-step evening reset preview below, or enter your email to reserve a spot when the checklist download link is connected.
+              </p>
+
+              <ul class="mini-checklist" aria-label="Interactive preview of the 15-minute reset checklist">
+                <li>
+                  <button type="button" class="mini-check-btn" data-mini-check="0" aria-pressed="false">
+                    <span class="mini-check-left">
+                      <span class="mini-check-box" aria-hidden="true"></span>
+                      <span class="mini-check-text">Clear flat surfaces and carry cups to the sink</span>
+                    </span>
+                    <span class="mini-check-time tabular">4 min</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="mini-check-btn" data-mini-check="1" aria-pressed="false">
+                    <span class="mini-check-left">
+                      <span class="mini-check-box" aria-hidden="true"></span>
+                      <span class="mini-check-text">Fold throw blankets and plump sofa cushions</span>
+                    </span>
+                    <span class="mini-check-time tabular">3 min</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="mini-check-btn" data-mini-check="2" aria-pressed="false">
+                    <span class="mini-check-left">
+                      <span class="mini-check-box" aria-hidden="true"></span>
+                      <span class="mini-check-text">Wipe the kitchen counter and switch on a soft lamp</span>
+                    </span>
+                    <span class="mini-check-time tabular">5 min</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="mini-check-btn" data-mini-check="3" aria-pressed="false">
+                    <span class="mini-check-left">
+                      <span class="mini-check-box" aria-hidden="true"></span>
+                      <span class="mini-check-text">Gather tomorrow's keys, bag, and morning mug</span>
+                    </span>
+                    <span class="mini-check-time tabular">3 min</span>
+                  </button>
+                </li>
+              </ul>
+
+              <form class="signup-form" id="checklist-form" novalidate>
+                <label for="checklist-email" class="sr-only">Email address</label>
+                <input
+                  type="email"
+                  id="checklist-email"
+                  class="signup-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                />
+                <button type="submit" class="btn btn-sage">Preview Signup</button>
+              </form>
+              <p class="signup-note">
+                Placeholder form only — no backend email list is connected yet, so no emails are sent or stored.
+              </p>
+              <div class="signup-feedback" id="signup-feedback" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Look Inside Section -->
+      <section id="look-inside" class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <span class="kicker">Look Inside <span class="sep" aria-hidden="true">·</span> Original Sample Excerpts</span>
+            <h2>Read a few quiet pages before you buy.</h2>
+            <p>
+              Switch between the three volumes to browse sample chapter excerpts and practical checklists written for Cozy Nest Aesthetics.
+            </p>
+          </div>
+
+          <div class="look-tabs-row">
+            <div class="look-tabs" role="tablist" aria-label="Choose a book to preview">
+              <button type="button" class="look-tab is-active" role="tab" aria-selected="true" data-preview-book="home">
+                Home Reset
+              </button>
+              <button type="button" class="look-tab" role="tab" aria-selected="false" data-preview-book="cleaning">
+                Cleaning Book
+              </button>
+              <button type="button" class="look-tab" role="tab" aria-selected="false" data-preview-book="kitchen">
+                Kitchen Book
+              </button>
+            </div>
+            <span class="bundle-tier-note tabular" id="preview-page-total">Sample excerpt from 172-page edition</span>
+          </div>
+
+          <div class="look-grid">
+            <div class="look-photo-card">
+              <div class="img-frame look-photo">
+                <img
+                  id="preview-image"
+                  src="src/assets/images/cozy_look_inside_1798627328084.jpg"
+                  alt="Overhead view of an open linen-bound book beside a sage ceramic teacup, reading glasses, and eucalyptus on a warm oak table"
+                  referrerpolicy="no-referrer"
+                  onerror="this.parentElement.classList.add('is-broken')"
+                />
+                <div class="img-fallback">Sample Reading View</div>
+              </div>
+              <p class="look-photo-caption" id="preview-caption">
+                Designed with generous margins and unhurried checklists so each page feels restful to read.
+              </p>
+            </div>
+
+            <article class="sample-spread" aria-live="polite">
+              <div>
+                <div class="sample-top-meta">
+                  <span id="sample-book-title">The Cozy Nest Home Reset</span>
+                  <span class="tabular" id="sample-chapter-meta">Chapter 02 · Page 34</span>
+                </div>
+                <h3 id="sample-heading">Start With the Corners Your Eyes Meet First</h3>
+                <p class="sample-excerpt" id="sample-excerpt"></p>
+
+                <div class="sample-list-box">
+                  <div class="sample-list-title" id="sample-box-title">Quiet Reset Checklist</div>
+                  <ul id="sample-list"></ul>
+                </div>
+              </div>
+
+              <div class="sample-controls">
+                <span class="page-indicator tabular" id="sample-counter">Excerpt 1 of 2</span>
+                <div class="page-nav-btns">
+                  <button type="button" class="btn btn-secondary btn-sm" id="prev-excerpt">Previous</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="next-excerpt">Next Excerpt</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Clearly Generic Placeholder Reader Notes -->
+      <section class="section-pad section-beige" aria-labelledby="notes-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="kicker">Placeholder Section <span class="sep" aria-hidden="true">·</span> Future Reader Reviews</span>
+            <h2 id="notes-heading">Space saved for real reader notes.</h2>
+            <p>
+              The three slots below are generic placeholder examples showing where verified customer feedback will live after launch. They are not real-person reviews.
+            </p>
+          </div>
+
+          <div class="notes-grid">
+            <article>
+              <div class="note-slot-label">Sample Review Slot 01 · Placeholder</div>
+              <p class="note-quote">
+                “Reserved for a future reader note about how a calm 15-minute evening reset helped soften the end of busy weekdays.”
+              </p>
+              <div class="note-attr">— Future Verified Reader · Home Reset Edition</div>
+            </article>
+
+            <article>
+              <div class="note-slot-label">Sample Review Slot 02 · Placeholder</div>
+              <p class="note-quote">
+                “Reserved for a future reader note sharing how the weekly cleaning cadence felt lighter and easier to keep up with.”
+              </p>
+              <div class="note-attr">— Future Verified Reader · Cleaning Book Edition</div>
+            </article>
+
+            <article>
+              <div class="note-slot-label">Sample Review Slot 03 · Placeholder</div>
+              <p class="note-quote">
+                “Reserved for a future reader note describing a calmer countertop routine or favorite simple pantry reset tip.”
+              </p>
+              <div class="note-attr">— Future Verified Reader · Complete 3-Book Bundle</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ Accordion -->
+      <section id="faq" class="section-pad">
+        <div class="container">
+          <div class="faq-wrap">
+            <div>
+              <span class="kicker">Frequently Asked Questions</span>
+              <h2 style="font-size:clamp(1.95rem,3vw,2.6rem);margin-bottom:14px;">Everything you might wonder first.</h2>
+              <p style="color:var(--wood-muted);max-width:38ch;">
+                Clear, honest answers about the digital format, bundle pricing, delivery plans, the free checklist, and Auntie Rose.
+              </p>
+            </div>
+
+            <div class="faq-list">
+              <div class="faq-item is-open">
+                <button type="button" class="faq-trigger" aria-expanded="true">
+                  <span>What format do the three books come in?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  All three Cozy Nest Aesthetics books are planned as clean, downloadable digital PDF editions—sized comfortably for reading on a tablet, laptop, or phone, and laid out neatly if you prefer to print individual checklist pages at home. No physical book is shipped.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How will delivery work when checkout opens?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  Orders are intended to be fulfilled through Gumroad, which provides instant digital download access and an email receipt after purchase. Right now, the Gumroad button on this site is a placeholder only—checkout is not live yet and no payments are being accepted.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>How does the bundle pricing work?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  Pricing is automatic based on how many books you tick in the builder: 1 book is $9.99, any 2 books are $14.99 (saving $4.99 off $19.98), and all 3 books together are $19.00 (saving $10.97 off the $29.97 regular total).
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>What is inside the Free 15-Minute Cozy Reset Checklist?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  It is a short printable quick-start sheet breaking an evening home tidy into four calm steps—clearing surfaces, folding textiles, wiping the kitchen counter, and prepping tomorrow's morning spot. The email form on this page is currently a front-end placeholder with no active mail server connected.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Who is Auntie Rose? Is she a real person?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  No—Auntie Rose is a fictional AI host created specifically for Cozy Nest Aesthetics to give the brand a warm, calm, welcoming voice. Her portrait is generated imagery, and she is openly disclosed as a fictional digital host rather than a real individual.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Can I read them one chapter at a time?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  Yes. Every guide is arranged in standalone room themes and short checklists rather than an all-or-nothing weekend overhaul. You can open directly to the kitchen counter chapter or the weekly laundry rhythm whenever it suits your day.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Final Call To Action -->
+      <section class="section-pad" style="padding-top:12px;">
+        <div class="container">
+          <div class="final-cta-card">
+            <h2>Ready for a quieter, more welcoming home?</h2>
+            <p>
+              Start with a single guide for $9.99, pair any two for $14.99, or collect all three digital books (472 pages total) in the $19 bundle.
+            </p>
+            <div class="final-cta-actions">
+              <a href="#bundle" class="btn btn-primary">Build Your Bundle — $19</a>
+              <a href="#look-inside" class="btn btn-secondary">Read More Sample Pages</a>
+            </div>
+            <p class="final-cta-fine">
+              Gumroad checkout link coming soon · Preview storefront hosted by Auntie Rose (fictional AI host)
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#top" class="footer-brand">Cozy Nest Aesthetics</a>
+            <p class="footer-disclosure">
+              <strong>AI Disclosure:</strong> Auntie Rose is a fictional AI host created for Cozy Nest Aesthetics. She is a digital persona and is not a real person. This page is a storefront preview with placeholder Gumroad checkout and email signup forms.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul class="footer-links">
+              <li><a href="#books">The Three Books</a></li>
+              <li><a href="#bundle">Bundle Builder</a></li>
+              <li><a href="#look-inside">Look Inside</a></li>
+              <li><a href="#checklist">15-Minute Checklist</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Store &amp; Info (Placeholders)</h4>
+            <ul class="footer-links">
+              <li><a href="https://gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad Store (Placeholder)</a></li>
+              <li><button type="button" data-modal-title="Contact (Placeholder)" data-modal-body="A real customer support email address will be placed here before Cozy Nest Aesthetics launches on Gumroad. No contact backend is connected on this preview page.">Contact</button></li>
+              <li><button type="button" data-modal-title="Privacy Policy (Placeholder)" data-modal-body="This preview site does not collect, transmit, or store personal data or email addresses. A full privacy policy detailing Gumroad fulfillment and email list handling should be added before launch.">Privacy Policy</button></li>
+              <li><button type="button" data-modal-title="Terms of Use (Placeholder)" data-modal-body="Final digital product terms, personal-use licensing, and refund policy details will be added here alongside the live Gumroad storefront.">Terms &amp; Refund Policy</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Cozy Nest Aesthetics. All rights reserved.</span>
+          <span>Digital PDF guides · Plain HTML, CSS &amp; vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightweight Placeholder Info Modal -->
+    <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-card">
+        <h3 id="modal-title">Placeholder Information</h3>
+        <p id="modal-body"></p>
+        <button type="button" class="btn btn-primary btn-sm" id="modal-close">Close</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* =================================================================
+           Book Data & Exact Pricing Rules
+           1 book = $9.99 | 2 books = $14.99 | 3 books = $19.00 (reg. $29.97)
+           ================================================================= */
+        var BOOKS = {
+          home: {
+            id: "home",
+            title: "The Cozy Nest Home Reset",
+            pages: 172,
+            regularPrice: 9.99,
+            previewImage: "src/assets/images/cozy_look_inside_1798627328084.jpg",
+            previewCaption: "Warm, airy spreads designed to help you calm one corner at a time without weekend burnout.",
+            excerpts: [
+              {
+                meta: "Chapter 02 · Page 34",
+                heading: "Start With the Corners Your Eyes Meet First",
+                text: "A room rarely feels unsettled because of every drawer inside it. More often, the quiet tension comes from the three horizontal surfaces your eyes cross when you walk through the door. Clearing just one side table and softening the evening lamp changes the mood faster than emptying an entire closet.",
+                boxTitle: "Five-Minute Visual Quiet Checklist",
+                items: [
+                  "Return stray mugs, mail, and chargers to their home spot.",
+                  "Fold one throw blanket cleanly over the arm of the chair.",
+                  "Leave at least a third of your coffee table bare for breathing room."
+                ]
+              },
+              {
+                meta: "Chapter 05 · Page 108",
+                heading: "Building Forgiving Landing Zones",
+                text: "Clutter gathers wherever a household naturally pauses. Instead of scolding yourself for keys on the table or coats over a dining chair, place a simple woven tray and two wooden hooks right where your hands already reach. Tidiness lasts when it follows real daily habits.",
+                boxTitle: "Entryway Anchor Ideas",
+                items: [
+                  "One shallow ceramic dish reserved strictly for keys and lip balm.",
+                  "A small lidded basket near the door for outgoing mail and returns.",
+                  "Warm brass or oak hooks mounted at comfortable reach height."
+                ]
+              }
+            ]
+          },
+          cleaning: {
+            id: "cleaning",
+            title: "The Cozy Nest Cleaning Book",
+            pages: 150,
+            regularPrice: 9.99,
+            previewImage: "src/assets/images/book_cleaning_guide_1798627328276.jpg",
+            previewCaption: "Simple, low-clutter cleaning supplies and calm routines you can finish while a kettle boils.",
+            excerpts: [
+              {
+                meta: "Chapter 01 · Page 18",
+                heading: "Keep One Small Caddy, Not Twelve Bottles",
+                text: "Most homes only need three or four dependable basics to stay fresh and well cared for. Trimming your under-sink cupboard down to the cloths, brushes, and gentle soaps you truly enjoy using removes friction before you even start wiping a counter.",
+                boxTitle: "The Essential Calm Caddy",
+                items: [
+                  "One amber spray bottle with mild soapy water for daily counters.",
+                  "Three folded waffle-weave linen or cotton cloths in muted tones.",
+                  "A wooden dish brush and a small jar of baking soda for gentle scrubbing."
+                ]
+              },
+              {
+                meta: "Chapter 04 · Page 86",
+                heading: "A Gentle Weekly Rhythm That Bends With You",
+                text: "Skipping a Tuesday task should never derail the rest of your week. Assigning loose daily themes—linens early in the week, dusting midweek, floors before Friday—lets you pick right back up with zero guilt whenever life gets loud.",
+                boxTitle: "Low-Pressure Weekly Rhythm",
+                items: [
+                  "Monday: Fresh tea towels, pillowcases, and a quick bathroom mirror wipe.",
+                  "Wednesday: Light feather dusting along lampshades, ledges, and baseboards.",
+                  "Friday: A slow sweep through the main walkway before the weekend arrives."
+                ]
+              }
+            ]
+          },
+          kitchen: {
+            id: "kitchen",
+            title: "The Cozy Nest Kitchen Book",
+            pages: 150,
+            regularPrice: 9.99,
+            previewImage: "src/assets/images/book_kitchen_guide_1798627328492.jpg",
+            previewCaption: "Clear counters, honest pantry staples, and peaceful closing rituals for busy weeknights.",
+            excerpts: [
+              {
+                meta: "Chapter 02 · Page 41",
+                heading: "Keep the Daily Zone Clear and Warm",
+                text: "Your kitchen feels twice as generous when the counter beside the stove holds only what you touch every morning. Tucked-away appliances and one small wooden board with a ceramic teapot create an invitation to cook instead of a wall of visual errands.",
+                boxTitle: "Three Helpful Counter Groups",
+                items: [
+                  "Morning tea corner: kettle, two favorite stoneware mugs, and a small tray.",
+                  "Cooking reach zone: wooden spoons in a crock, olive oil, and flaky salt.",
+                  "Clear prep span: at least two feet of open wood or stone for chopping."
+                ]
+              },
+              {
+                meta: "Chapter 06 · Page 122",
+                heading: "Closing the Kitchen at Dusk",
+                text: "Waking up to an empty sink is one of the kindest gifts you can leave your morning self. Take eight calm minutes after dinner to rinse the bowls, drape a clean linen towel across the handle, and flick off the bright overhead light in favor of the range hood glow.",
+                boxTitle: "Eight-Minute Evening Close",
+                items: [
+                  "Soak or load the last saucepan and give the sink basin a quick rinse.",
+                  "Wipe crumbs off the cutting board and stove front with a warm cloth.",
+                  "Set your kettle ready on the burner so morning starts quietly."
+                ]
+              }
+            ]
+          }
+        };
+
+        var state = {
+          selected: { home: true, cleaning: true, kitchen: true },
+          previewBook: "home",
+          previewIndex: 0
+        };
+
+        function formatMoney(num) {
+          return "$" + num.toFixed(2);
+        }
+
+        function getBundlePrice(count) {
+          if (count === 1) return 9.99;
+          if (count === 2) return 14.99;
+          if (count === 3) return 19.00;
+          return 0;
+        }
+
+        /* =================================================================
+           1. Mobile Navigation Drawer
+           ================================================================= */
+        var menuToggle = document.getElementById("mobile-menu-toggle");
+        var mobileDrawer = document.getElementById("mobile-drawer");
+
+        menuToggle.addEventListener("click", function () {
+          var isOpen = mobileDrawer.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+          menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        });
+
+        mobileDrawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileDrawer.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        /* =================================================================
+           2. Interactive Bundle Builder & Book Card Sync
+           ================================================================= */
+        var checkboxes = document.querySelectorAll(".bundle-checkbox");
+        var bookCardButtons = document.querySelectorAll("[data-toggle-book]");
+        var presetButtons = document.querySelectorAll("[data-preset]");
+
+        var summaryCount = document.getElementById("summary-count");
+        var summaryRegular = document.getElementById("summary-regular");
+        var summarySavingsRow = document.getElementById("summary-savings-row");
+        var summarySavingsLabel = document.getElementById("summary-savings-label");
+        var summarySavings = document.getElementById("summary-savings");
+        var summaryTotal = document.getElementById("summary-total");
+        var summaryNudge = document.getElementById("summary-nudge");
+        var gumroadCta = document.getElementById("gumroad-cta");
+        var headerBundleCta = document.getElementById("header-bundle-cta");
+
+        function updateBundleUI() {
+          var keys = Object.keys(BOOKS);
+          var count = 0;
+          var totalPages = 0;
+          var regularTotal = 0;
+
+          keys.forEach(function (key) {
+            var checked = Boolean(state.selected[key]);
+            if (checked) {
+              count += 1;
+              totalPages += BOOKS[key].pages;
+              regularTotal += BOOKS[key].regularPrice;
+            }
+
+            var checkbox = document.querySelector('.bundle-checkbox[data-book="' + key + '"]');
+            if (checkbox) {
+              checkbox.checked = checked;
+              checkbox.closest(".bundle-option").classList.toggle("is-checked", checked);
+            }
+
+            var cardBtn = document.querySelector('[data-toggle-book="' + key + '"]');
+            if (cardBtn) {
+              cardBtn.classList.toggle("is-selected", checked);
+              cardBtn.textContent = checked ? "In Your Bundle" : "Add to Bundle";
+              cardBtn.setAttribute("aria-pressed", String(checked));
+            }
+          });
+
+          presetButtons.forEach(function (btn) {
+            btn.classList.toggle("is-active", Number(btn.dataset.preset) === count);
+          });
+
+          var bundleTotal = getBundlePrice(count);
+          var savings = Math.max(0, regularTotal - bundleTotal);
+
+          if (count === 0) {
+            summaryCount.textContent = "No books selected yet";
+            summaryRegular.textContent = "$0.00";
+            summarySavingsRow.style.display = "none";
+            summaryTotal.textContent = "$0.00";
+            summaryNudge.textContent = "Tick at least one book on the left to calculate your total.";
+            summaryNudge.classList.add("is-muted");
+            gumroadCta.setAttribute("aria-disabled", "true");
+            gumroadCta.classList.add("is-disabled");
+            gumroadCta.textContent = "Select a book first";
+            headerBundleCta.textContent = "Build Bundle";
+          } else {
+            summaryCount.textContent =
+              count + (count === 1 ? " book selected · " : " books selected · ") + totalPages + " pages";
+            summaryRegular.textContent = formatMoney(regularTotal);
+            summaryTotal.textContent = formatMoney(bundleTotal);
+            gumroadCta.removeAttribute("aria-disabled");
+            gumroadCta.classList.remove("is-disabled");
+            gumroadCta.textContent = "Buy on Gumroad — link coming soon";
+            headerBundleCta.textContent = "Bundle (" + count + ")";
+
+            if (count === 1) {
+              summarySavingsRow.style.display = "none";
+              summaryNudge.textContent = "Add a 2nd book to get both for $14.99 (save $4.99), or all 3 for $19.00.";
+              summaryNudge.classList.add("is-muted");
+            } else if (count === 2) {
+              summarySavingsRow.style.display = "flex";
+              summarySavingsLabel.textContent = "Two-book bundle savings";
+              summarySavings.textContent = "-" + formatMoney(savings);
+              summaryNudge.textContent = "Add the 3rd book for just $4.01 more to unlock the complete $19.00 bundle.";
+              summaryNudge.classList.remove("is-muted");
+            } else {
+              summarySavingsRow.style.display = "flex";
+              summarySavingsLabel.textContent = "Complete bundle savings (37% off)";
+              summarySavings.textContent = "-" + formatMoney(savings);
+              summaryNudge.textContent = "Best value unlocked — you save $10.97 compared to buying each book separately.";
+              summaryNudge.classList.remove("is-muted");
+            }
+          }
+        }
+
+        checkboxes.forEach(function (box) {
+          box.addEventListener("change", function () {
+            state.selected[box.dataset.book] = box.checked;
+            updateBundleUI();
+          });
+        });
+
+        bookCardButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var key = btn.dataset.toggleBook;
+            state.selected[key] = !state.selected[key];
+            updateBundleUI();
+          });
+        });
+
+        presetButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var preset = Number(btn.dataset.preset);
+            state.selected = {
+              home: preset >= 1,
+              cleaning: preset >= 2,
+              kitchen: preset >= 3
+            };
+            updateBundleUI();
+          });
+        });
+
+        gumroadCta.addEventListener("click", function (event) {
+          if (gumroadCta.getAttribute("aria-disabled") === "true") {
+            event.preventDefault();
+          }
+        });
+
+        updateBundleUI();
+
+        /* =================================================================
+           3. Interactive Mini Checklist Preview & Honest Email Placeholder
+           ================================================================= */
+        document.querySelectorAll("[data-mini-check]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var done = btn.classList.toggle("is-done");
+            btn.setAttribute("aria-pressed", String(done));
+            var box = btn.querySelector(".mini-check-box");
+            box.textContent = done ? "✓" : "";
+            box.style.fontSize = "12px";
+            box.style.lineHeight = "1";
+          });
+        });
+
+        var checklistForm = document.getElementById("checklist-form");
+        var checklistEmail = document.getElementById("checklist-email");
+        var signupFeedback = document.getElementById("signup-feedback");
+
+        checklistForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var email = checklistEmail.value.trim();
+          var validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+          signupFeedback.className = "signup-feedback";
+          if (!validEmail) {
+            signupFeedback.classList.add("is-error");
+            signupFeedback.textContent = "Please enter a valid email address to test the placeholder signup form.";
+            checklistEmail.focus();
+            return;
+          }
+
+          signupFeedback.classList.add("is-info");
+          signupFeedback.textContent =
+            "Preview only: \"" +
+            email +
+            "\" passed front-end validation, but no email was sent or saved because a real mailing list backend is not connected yet.";
+          checklistEmail.value = "";
+        });
+
+        /* =================================================================
+           4. Look Inside Interactive Preview Spread
+           ================================================================= */
+        var previewTabs = document.querySelectorAll("[data-preview-book]");
+        var previewImage = document.getElementById("preview-image");
+        var previewCaption = document.getElementById("preview-caption");
+        var previewPageTotal = document.getElementById("preview-page-total");
+        var sampleBookTitle = document.getElementById("sample-book-title");
+        var sampleChapterMeta = document.getElementById("sample-chapter-meta");
+        var sampleHeading = document.getElementById("sample-heading");
+        var sampleExcerpt = document.getElementById("sample-excerpt");
+        var sampleBoxTitle = document.getElementById("sample-box-title");
+        var sampleList = document.getElementById("sample-list");
+        var sampleCounter = document.getElementById("sample-counter");
+        var prevBtn = document.getElementById("prev-excerpt");
+        var nextBtn = document.getElementById("next-excerpt");
+
+        function renderPreview() {
+          var book = BOOKS[state.previewBook];
+          var excerpt = book.excerpts[state.previewIndex];
+
+          previewTabs.forEach(function (tab) {
+            var active = tab.dataset.previewBook === state.previewBook;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-selected", String(active));
+          });
+
+          previewImage.parentElement.classList.remove("is-broken");
+          previewImage.src = book.previewImage;
+          previewImage.alt = "Sample lifestyle photograph paired with " + book.title;
+          previewCaption.textContent = book.previewCaption;
+          previewPageTotal.textContent = "Sample excerpt from " + book.pages + "-page edition";
+
+          sampleBookTitle.textContent = book.title;
+          sampleChapterMeta.textContent = excerpt.meta;
+          sampleHeading.textContent = excerpt.heading;
+          sampleExcerpt.textContent = excerpt.text;
+          sampleBoxTitle.textContent = excerpt.boxTitle;
+
+          sampleList.innerHTML = "";
+          excerpt.items.forEach(function (line) {
+            var li = document.createElement("li");
+            li.textContent = line;
+            sampleList.appendChild(li);
+          });
+
+          sampleCounter.textContent = "Excerpt " + (state.previewIndex + 1) + " of " + book.excerpts.length;
+          prevBtn.disabled = state.previewIndex === 0;
+          nextBtn.disabled = state.previewIndex === book.excerpts.length - 1;
+        }
+
+        previewTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            state.previewBook = tab.dataset.previewBook;
+            state.previewIndex = 0;
+            renderPreview();
+          });
+        });
+
+        prevBtn.addEventListener("click", function () {
+          if (state.previewIndex > 0) {
+            state.previewIndex -= 1;
+            renderPreview();
+          }
+        });
+
+        nextBtn.addEventListener("click", function () {
+          var max = BOOKS[state.previewBook].excerpts.length - 1;
+          if (state.previewIndex < max) {
+            state.previewIndex += 1;
+            renderPreview();
+          }
+        });
+
+        renderPreview();
+
+        /* =================================================================
+           5. Accessible FAQ Accordion
+           ================================================================= */
+        document.querySelectorAll(".faq-trigger").forEach(function (trigger) {
+          trigger.addEventListener("click", function () {
+            var item = trigger.closest(".faq-item");
+            var isOpen = item.classList.contains("is-open");
+
+            document.querySelectorAll(".faq-item").forEach(function (other) {
+              other.classList.remove("is-open");
+              other.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+            });
+
+            if (!isOpen) {
+              item.classList.add("is-open");
+              trigger.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+
+        /* =================================================================
+           6. Footer Placeholder Info Modal (no alert popups or dead links)
+           ================================================================= */
+        var modal = document.getElementById("info-modal");
+        var modalTitle = document.getElementById("modal-title");
+        var modalBody = document.getElementById("modal-body");
+        var modalClose = document.getElementById("modal-close");
+
+        function closeModal() {
+          modal.classList.remove("is-open");
+          modal.setAttribute("aria-hidden", "true");
+        }
+
+        document.querySelectorAll("[data-modal-title]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            modalTitle.textContent = btn.dataset.modalTitle;
+            modalBody.textContent = btn.dataset.modalBody;
+            modal.classList.add("is-open");
+            modal.setAttribute("aria-hidden", "false");
+            modalClose.focus();
+          });
+        });
+
+        modalClose.addEventListener("click", closeModal);
+        modal.addEventListener("click", function (event) {
+          if (event.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && modal.classList.contains("is-open")) {
+            closeModal();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
